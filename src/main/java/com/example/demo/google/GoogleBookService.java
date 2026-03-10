@@ -12,6 +12,13 @@ public class GoogleBookService {
         this.restClient = RestClient.builder().baseUrl(baseUrl).build();
     }
 
+    public GoogleBook.Item getVolume(String volumeId) {
+        return restClient.get()
+                .uri("/volumes/{id}", volumeId)
+                .retrieve()
+                .body(GoogleBook.Item.class);
+    }
+
     public GoogleBook searchBooks(String query, Integer maxResults, Integer startIndex) {
         return restClient.get()
                 .uri(uriBuilder -> uriBuilder
